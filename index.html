@@ -1,0 +1,67 @@
+<!doctype html>
+
+
+<section id="gallery" class="container gallery">
+<h2>Galleri</h2>
+<div class="gallery-controls">
+<label>Filtrera: <select id="filter">
+<option value="all">Alla</option>
+<option value="running">Springande</option>
+<option value="portrait">Porträtt</option>
+</select></label>
+</div>
+<div class="grid" id="galleryGrid">
+<!-- Thumbnails med data-kategorier -->
+<figure class="thumb" data-cat="running">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Springande brunt häst">
+<figcaption>Springande häst</figcaption>
+</figure>
+<figure class="thumb" data-cat="portrait">
+<img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Hästporträtt">
+<figcaption>Porträtt</figcaption>
+</figure>
+<figure class="thumb" data-cat="running">
+<img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Hästar i galopp">
+<figcaption>Galopp</figcaption>
+</figure>
+<figure class="thumb" data-cat="portrait">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Närbild av hästhuvud">
+<figcaption>Närbild</figcaption>
+</figure>
+</div>
+
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+<button class="lightbox-close" aria-label="Stäng">✕</button>
+<img id="lightboxImg" src="" alt="">
+<p id="lightboxCaption"></p>
+</div>
+</section>
+
+
+<section id="contact" class="container contact">
+<h2>Kontakt</h2>
+<form id="contactForm">
+<label>Namnet:<input type="text" name="name" required></label>
+<label>E-post:<input type="email" name="email" required></label>
+<label>Meddelande:<textarea name="message" rows="4" required></textarea></label>
+<button class="btn" type="submit">Skicka</button>
+<p id="formMsg" aria-live="polite"></p>
+</form>
+</section>
+
+
+</main>
+
+
+<footer class="site-footer">
+<div class="container">
+<p>© <span id="year"></span> Hästar. Alla rättigheter reserverade.</p>
+</div>
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>
