@@ -1,56 +1,84 @@
-// Grundläggande interaktivitet för galleri, meny och formulär
-document.addEventListener('DOMContentLoaded',()=>{
-// År i footer
-document.getElementById('year').textContent = new Date().getFullYear();
+// Hjälpfunktioner
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
+/* Mobilmeny */
+const navToggle = $('.nav-toggle');
+const nav = $('#primary-nav');
+if (navToggle && nav) {
+  navToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+}
 
-// Mobilmeny
-const navToggle = document.querySelector('.nav-toggle');
-const mainNav = document.querySelector('.main-nav');
-navToggle.addEventListener('click',()=> mainNav.classList.toggle('show'));
+/* År i sidfot */
+$('#year').textContent = new Date().getFullYear();
 
-
-// Galleri - filter
-const filter = document.getElementById('filter');
-const galleryGrid = document.getElementById('galleryGrid');
-filter.addEventListener('change',()=>{
-const val = filter.value;
-document.querySelectorAll('#galleryGrid .thumb').forEach(fig=>{
-fig.style.display = (val==='all' || fig.dataset.cat===val) ? '' : 'none';
+/* Modaler för Raser */
+$$('.more').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.getAttribute('data-modal-target');
+    const dialog = document.getElementById(id);
+    if (dialog?.showModal) dialog.showModal();
+  });
 });
+
+/* Galleri – enkel lightbox som använder samma bilder (picsum) */
+const lightbox = $('#lightbox');
+const lightboxImg = $('#lightbox-img');
+$$('.gallery-item').forEach((item, idx) => {
+  item.addEventListener('click', () => {
+    // Använd samma seed som i CSS bakgrunden
+    const n = idx + 1;
+    lightboxImg.src = `https://picsum.photos/seed/horse${n}/1200/800`;
+    if (lightbox?.showModal) lightbox.showModal();
+  });
 });
 
-
-// Lightbox
-const lightbox = document.getElementById('lightbox');
-const lbImg = document.getElementById('lightboxImg');
-const lbCaption = document.getElementById('lightboxCaption');
-const closeBtn = document.querySelector('.lightbox-close');
-
-
-galleryGrid.addEventListener('click',(e)=>{
-const fig = e.target.closest('.thumb');
-if(!fig) return;
-const img = fig.querySelector('img');
-lbImg.src = img.src;
-lbImg.alt = img.alt;
-lbCaption.textContent = fig.querySelector('figcaption').textContent;
-lightbox.classList.remove('hidden');
-// för tillgänglighet
-closeBtn.focus();
+/* Newsletter – fejkad validering och feedback */
+$('#newsletter')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = e.target.email.value.trim();
+  const msg = $('#newsletter-msg');
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!valid) {
+    msg.textContent = 'Ogiltig e-postadress. Försök igen.';
+    msg.style.color = '#f87171';
+    return;
+  }
+  msg.textContent = 'Tack! Du är nu anmäld.';
+  msg.style.color = '';
+  e.target.reset();
 });
-closeBtn.addEventListener('click',()=>{
-lightbox.classList.add('hidden');
+
+/* Kontaktformulär – demo */
+$('#contact-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = e.target.name.value.trim();
+  const message = e.target.message.value.trim();
+  const out = $('#contact-msg');
+  if (!name || !message) {
+    out.textContent = 'Fyll i både namn och meddelande.';
+    out.style.color = '#f87171';
+    return;
+  }
+  out.textContent = `Tack ${name}! Vi återkommer inom kort.`;
+  out.style.color = '';
+  e.target.reset();
 });
-lightbox.addEventListener('click',(e)=>{ if(e.target===lightbox) lightbox.classList.add('hidden'); });
 
-
-// Formulär (simulerad POST)
-const form = document.getElementById('contactForm');
-const formMsg = document.getElementById('formMsg');
-form.addEventListener('submit',(e)=>{
-e.preventDefault();
-const data = new FormData(form);
-// Enkel validering
-if(!data.get('name')||!data.get('email')||!data.get('message')){
-formMsg.textContent =
+/* Quiz */
+$('#quiz-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const answers = new FormData(e.target);
+  let score = 0;
+  ['q1','q2','q3'].forEach(q => { if (answers.get(q) === 'ratt') score++; });
+  const res = $('#quiz-result');
+  const feedback = [
+    'Bra början! Läs igenom skötselavsnittet igen.',
+    'Snyggt! Du har koll på det mesta.',
+    'Full pott! Du och hästen är ett team 🐴'
+  ];
+  res.textContent = `${score}/3 rätt – ${feedback[Math.min(score, feedback.length-1)]}`;
+});
